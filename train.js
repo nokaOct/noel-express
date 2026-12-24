@@ -177,22 +177,33 @@ window.onkeydown=e=>{if(dlg.open)return;if(['ArrowRight','ArrowLeft','a','d'].in
 window.onkeyup=e=>keys[e.key]=false;window.onblur=()=>{keys={};target=null}
 window.onresize=resize;resize();update();requestAnimationFrame(frame)
 const puzzles=[
- {title:'終点のことば',lead:'車掌さんからの伝言です。<br>「３つの言葉の終点に、今夜のお客さまがいます」',
- clue:'かさ　 →　 ほん　 →　 うた',question:'今夜のお客さまはだれ？',keys:['タ','ホ','カ','ン','サ','ウ'],answer:'サンタ',
- hint:'終点は、言葉のいちばん最後。左から１文字ずつ拾ってみよう。',why:'「かさ」「ほん」「うた」の最後をつなぐと、サ・ン・タ！'},
- {title:'消えた値札',lead:'食堂車のメニューから値段が消えてしまった。<br>残っているのは２枚の伝票だけ。',
- clue:'ココア ＋ ココア ＝ ６００円<br>ココア ＋ ケーキ ＝ ８５０円',question:'ケーキ１個の値段は何円？',keys:[...'1234567890'],answer:'550',
- hint:'１枚目の伝票を２で割ると、ココア１杯の値段がわかるよ。',why:'ココアは１杯300円。850円から300円を引くと、ケーキは550円！'},
- {title:'寝台の忘れ物',lead:'４つのベッドに、１つずつ忘れ物があります。<br>枕元のメモを手がかりに並べてみよう。',
- clue:'本は一番右。<br>星はベルのすぐ左。<br>帽子は星より左。',question:'左のベッドから順に選ぼう。',keys:['ベル','本','帽子','星'],answer:'帽子星ベル本',size:4,
- hint:'右端に本を置いて、星とベルをひと組にしよう。帽子が入る場所はどこかな？',why:'本は右端。残りの３つは、帽子の後に星とベルが続く順番です。'},
- {title:'星空の航路',lead:'星から出発。矢印１つで１マス進み、<br>通った数字を順番に記録しよう。',
- clue:'<div class="map">８　 ３　 ６<br>２　 ★　 ７<br>５　 ９　 １</div>↑　→　↓　↓　←',question:'５桁の暗証番号は？',keys:[...'123456789'],answer:'36719',
- hint:'最初は星の真上の３、次はその右の６。そこから２マス下へ。途中の数字も忘れずに。',why:'星から上、右、下、下、左。３・６・７・１・９が夜空の航路です。'}
+ {title:'記号の穴埋め',lead:'同じ記号に同じ文字を入れて、言葉を作ろう。<br>小さい文字も１文字と数えます。',
+ clue:'<span style="font-size:1.4em;letter-spacing:.08em">き●■ど▲●■▲</span>',
+ example:'ち●▲せ◆■◆♠♡♠♡ぎじ◆■◆き●▲わこく<br>↓<br>ちょうせんみんしゅしゅぎじんみんきょうわこく',
+ fields:['完成した言葉（ひらがな８文字）'],answers:[['きょうどりょうり','郷土料理']],
+ hint:'●は小さい文字。後ろの４文字は食べ物に関係するよ。',why:'●＝ょ、■＝う、▲＝り。<br>「きょうどりょうり（郷土料理）」の完成！'},
+ {title:'４つの意味',lead:'次の４つの意味をもつ言葉は何でしょう？',
+ clue:'〇〇〇<br><div style="display:inline-block;text-align:left">① 差し出す<br>② 広げる<br>③ 説明する<br>④ 小説</div>',
+ example:'〇〇〇<br>① 試す　② ラグビー用語<br>③ 外国からやって来る<br>答えは「とらい」（トライ・渡来）',
+ fields:['ひらがな３文字'],answers:[['のべる']],
+ hint:'④は英語をカタカナで読んでみよう。',why:'答えは「のべる」。<br>① 手を伸べる　② 布団を延べる<br>③ 意見を述べる　④ ノベル'},
+ {title:'対義語穴埋めクイズ',lead:'同じ番号には同じひらがなが入ります。<br>反対の意味になる２つの言葉を答えよう。',
+ clue:'<span style="font-size:clamp(15px,4.5vw,22px)">①②①②③④ ⇔ へ②①②③④</span>',
+ example:'①き②③④⑤ ⇔ ③ち②③④⑤<br>ちきゅうじん ⇔ うちゅうじん<hr>そ①②③④③⑤③ ⇔ よ①②③④③⑤③<br>促成栽培 ⇔ 抑制栽培<br>（そくせいさいばい ⇔ よくせいさいばい）',
+ fields:['左の言葉','右の言葉'],answers:[['かいかいしき','開会式'],['へいかいしき','閉会式']],
+ hint:'運動会の最初と最後に行われるものです。',why:'①か　②い　③し　④き<br>開会式（かいかいしき）<br>⇔ 閉会式（へいかいしき）'},
+ {title:'消えた漢字',lead:'漢字の同じ部分が消えています。<br>元の熟語は何でしょう？',
+ clue:'<div style="background:white;color:black;font:96px/1.3 serif;text-align:left;padding-left:14%">肖</div>',
+ example:'<div style="font:52px serif">乍</div>答えは「昨日」。<br>「昨」の左側と、２文字目の「日」が消えています。',
+ fields:['漢字３文字または読みがな'],answers:[['消去法','しょうきょほう']],
+ hint:'２文字目は「去」。３文字目は、１文字目の左側と２文字目を合わせた漢字です。',why:'答えは「消去法」。<br>「消」の氵と「去」は、どちらも「法」に含まれます。重なる部分をすべて消すと「肖」が残ります。'}
 ]
+function matches(q,values){
+ return q.answers.every((choices,k)=>choices.includes(values[k].normalize('NFKC').replace(/\s/g,'')))
+}
 const pending=new Set()
 function puzzle(i){
- const q=puzzles[i],size=q.size||q.answer.length,entries=[]
+ const q=puzzles[i]
  function solved(){
   pending.add(i)
   panel('正解！',q.why,'<div class="stamp ink" style="margin:auto"><strong>'+icons[i]+'</strong>'+(i+1)+'号車</div><button id="seal" class="red">'+(stamps.includes(i)?'もう一度押す':'スタンプを押す')+'</button>')
@@ -205,23 +216,15 @@ function puzzle(i){
   $('#seal').focus()
  }
  if(pending.has(i))return solved()
- panel(q.title,q.lead,'<div class="clue">'+q.clue+'</div><div class="question">'+q.question+'</div><div id="slots" aria-live="polite"></div><div id="pad"></div><div id="feedback" role="status"></div><div class="row"><button id="hintBtn">ヒント</button><button id="undo">１つ戻す</button></div><p id="tip" hidden>'+q.hint+'</p>')
- const draw=()=>{$('#slots').textContent=entries.concat(Array(size-entries.length).fill('＿')).join('　');$('#undo').disabled=!entries.length}
- draw()
- $('#pad').style.gridTemplateColumns='repeat('+(q.keys.length===10?5:q.keys.length===4?2:3)+',1fr)'
- for(const key of q.keys){
-  let b=document.createElement('button');b.textContent=key;$('#pad').append(b)
-  b.onclick=()=>{
-   if(entries.length===size)entries.length=0
-   $('#feedback').textContent=''
-   entries.push(key);draw()
-   if(entries.length===size){
-    if(entries.join('')===q.answer)return solved()
-    $('#feedback').textContent='おしい！ 次のタップで最初から入力できます。'
-   }
-  }
+
+ panel(q.title,q.lead,'<div class="clue">'+q.clue+'</div><details><summary>例題を見る</summary><p>'+q.example+'</p></details><form id="quiz">'+q.fields.map((label,k)=>'<label style="display:block;margin-top:10px">'+label+'<input type="text" id="ans'+k+'" style="display:block;width:100%;font-size:18px;text-align:center;user-select:text;padding:9px;border-radius:6px;margin-top:4px" autocomplete="off" required></label>').join('')+'<div id="feedback" role="status"></div><div class="row"><button type="button" id="hintBtn">ヒント</button><button type="submit" class="red" style="min-width:120px">答え合わせ</button></div><p id="tip" hidden>'+q.hint+'</p></form>')
+ const inputs=q.fields.map((_,k)=>$('#ans'+k))
+ $('#quiz').onsubmit=e=>{
+  e.preventDefault()
+  if(matches(q,inputs.map(el=>el.value)))return solved()
+  $('#feedback').textContent='もう一度考えてみよう。'+(i===1?'ひらがなで入力してね。':'')
  }
+ $('#quiz').oninput=()=>$('#feedback').textContent=''
  $('#hintBtn').onclick=()=>{$('#tip').hidden=!$('#tip').hidden;$('#hintBtn').textContent=$('#tip').hidden?'ヒント':'ヒントを隠す';if(!$('#tip').hidden)$('#tip').scrollIntoView({block:'nearest'})}
- $('#undo').onclick=()=>{entries.pop();draw();$('#feedback').textContent=''}
  dlg.scrollTop=0
 }
