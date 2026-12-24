@@ -1,6 +1,6 @@
 (()=>{
  const song=new Audio('noel.mp3'),buttons=document.querySelectorAll('.bgm')
- let enabled=true,busy=false
+ let enabled=true,busy=false,finale=false,position=0
  try{enabled=localStorage.noelMusic!=='off'}catch{}
  song.loop=true
  song.volume=.32
@@ -12,7 +12,7 @@
   }
  }
  async function start(){
-  if(!enabled||busy||!song.paused||document.hidden)return
+  if((finale&&song.ended)||!enabled||busy||!song.paused||document.hidden)return
   busy=true
   try{await song.play()}catch{}finally{busy=false;render()}
  }
@@ -21,6 +21,16 @@
   if(enabled){if(song.error)song.load();start()}else song.pause()
   try{localStorage.noelMusic=enabled?'on':'off'}catch{}
   render()
+ }
+ window.arrivalMusic=on=>{
+  if(finale===on)return
+  if(on)position=song.currentTime
+  finale=on
+  song.pause()
+  song.src=on?'arrival.mp3':'noel.mp3'
+  song.loop=!on
+  if(!on)song.currentTime=position
+  busy=false;start();render()
  }
  function interact(e){if(e.isTrusted&&!e.target.closest('.bgm'))start()}
  for(const type of ['click','pointerdown','touchend','keydown'])document.addEventListener(type,interact,true)
