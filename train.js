@@ -169,7 +169,7 @@ function frame(ms){
  if($('#act').textContent!==label)$('#act').textContent=label
  requestAnimationFrame(frame)
 }
-$('#help').onclick=()=>panel('ノエル号の歩き方','左右ボタンの長押し、矢印キー、または車内をタップして歩けます。右へ進むと次の車両です。<br><br>目印の近くで右下のボタンかスペースキーを押してみよう。各車両の中央にある台で謎を解くとスタンプが押せます。全４両のスタンプを集めると記念乗車証がもらえます。','<a href="journey.html">前作「聖夜のひとり旅」へ</a>')
+$('#help').onclick=()=>panel('ノエル号の歩き方','左右ボタンの長押し、矢印キー、または車内をタップして歩けます。右へ進むと次の車両です。<br><br>目印の近くで右下のボタンかスペースキーを押してみよう。各車両の中央にある台で謎を解くとスタンプが押せます。全４両のスタンプを集めると記念乗車証がもらえます。')
 $('#book').onclick=()=>album();$('#back').onclick=()=>dlg.close();$('#act').onclick=act;$('#exit').onclick=()=>windowMode(false)
 for(let k of ['left','right']){
  let b=$('#'+k)
